@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultado Final</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Resultado Final</h1>
+    <p id="pontuacaoFinal">Calculando pontuação...</p>
+    <button onclick="window.location.href='inicio.html'">Voltar ao Início</button>
+  </div>
+
+  <script>
+    const pontos = localStorage.getItem("pontuacao") || 0;
+    document.getElementById("pontuacaoFinal").textContent = `Você fez ${pontos} pontos!`;
+  </script>
+</body>
+</html>

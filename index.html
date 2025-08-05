@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Criação de Personagem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Crie seu Personagem</h1>
+
+    <label for="nome">Nome do Personagem:</label>
+    <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+    <div id="avatar" class="avatar"></div>
+
+    <button onclick="criarPersonagem()">Confirmar</button>
+  </div>
+
+  <script>
+    function criarPersonagem() {
+      const nome = document.getElementById('nome').value.trim();
+      const avatar = document.querySelector('input[name="avatar"]:checked').value;
+
+      if (!nome) {
+        alert("Por favor, digite um nome.");
+        return;
+      }
+
+      // Salvar no localStorage
+      localStorage.setItem("personagem_nome", nome);
+      localStorage.setItem("personagem_avatar", avatar);
+
+      // Ir para a tela de início do jogo
+      window.location.href = "inicio.html";
+    }
+  </script>
+</body>
+</html>
